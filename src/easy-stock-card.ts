@@ -521,13 +521,15 @@ export class EasyStockCard extends LitElement {
 
     this._fetching.add(key);
     try {
-      const start = new Date();
+      const end = new Date();
+      const start = new Date(end);
       if (range === "1T") start.setDate(start.getDate() - 1);
       else start.setDate(start.getDate() - 7);
 
       const result = await this._hass!.callApi<[HaHistoryState[]]>(
         "GET",
         `history/period/${start.toISOString()}?filter_entity_id=${entityId}` +
+          `&end_time=${end.toISOString()}` +
           `&minimal_response=true&no_attributes=true&significant_changes_only=false`
       );
 
